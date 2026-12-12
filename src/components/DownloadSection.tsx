@@ -1,7 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, Bell, Clock, Terminal } from 'lucide-react';
+import {
+  CheckCircle2,
+  Bell,
+  Clock,
+  Terminal,
+  Laptop,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { useOperatingSystem } from '../hooks/useOperatingSystem';
 
 const AppleIcon: React.FC = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -15,19 +24,58 @@ const WindowsIcon: React.FC = () => (
   </svg>
 );
 
-type Platform = 'macos' | 'windows' | 'linux';
+type DesktopPlatform = 'macos' | 'windows' | 'linux';
+type MacArch = 'arm64' | 'x64';
+
+function isDesktopOS(os: string): os is DesktopPlatform {
+  return os === 'macos' || os === 'windows' || os === 'linux';
+}
 
 export const DownloadSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const [previewed, setPreviewed] = useState<Record<Platform, boolean>>({
+  const detected = useOperatingSystem();
+
+  const [manualOverride, setManualOverride] = useState(false);
+  const [selectedPlatform, setSelectedPlatform] = useState<DesktopPlatform | null>(() =>
+    isDesktopOS(detected.os) ? detected.os : null
+  );
+  const [macArch, setMacArch] = useState<MacArch>(() =>
+    detected.architecture === 'x64' ? 'x64' : 'arm64'
+  );
+  const [previewed, setPreviewed] = useState<Record<DesktopPlatform, boolean>>({
     macos: false,
     windows: false,
     linux: false,
   });
 
-  const handlePreviewToggle = (platform: Platform) => {
+  useEffect(() => {
+    if (manualOverride) return;
+    if (isDesktopOS(detected.os)) {
+      setSelectedPlatform(detected.os);
+    }
+    if (detected.architecture === 'arm64' || detected.architecture === 'x64') {
+      setMacArch(detected.architecture);
+    }
+  }, [detected.os, detected.architecture, manualOverride]);
+
+  const handleSelectPlatform = (platform: DesktopPlatform) => {
+    setManualOverride(true);
+    setSelectedPlatform(platform);
+  };
+
+  const handleSelectMacArch = (arch: MacArch) => {
+    setManualOverride(true);
+    setSelectedPlatform('macos');
+    setMacArch(arch);
+  };
+
+  const handlePreviewToggle = (platform: DesktopPlatform) => {
+    setManualOverride(true);
+    setSelectedPlatform(platform);
     setPreviewed((prev) => ({ ...prev, [platform]: !prev[platform] }));
   };
+
+  const recommendedOS: DesktopPlatform | null = isDesktopOS(detected.os) ? detected.os : null;
 
   return (
     <section id="download" className="chapter-dark download-section">
@@ -52,35 +100,113 @@ export const DownloadSection: React.FC = () => {
           </p>
         </motion.div>
 
+        {/* Accessible OS Detection Banner */}
+        <div className="os-detection-banner glass-panel" role="status" aria-live="polite">
+          {detected.isMobile ? (
+            <>
+              <Smartphone size={17} className="os-banner-icon" aria-hidden="true" />
+              <span>
+                Detected mobile device (<strong>{detected.label}</strong>). LAVRAY desktop
+                installers target macOS, Windows, and Linux &mdash; mobile versions are not
+                available.
+              </span>
+            </>
+          ) : recommendedOS ? (
+            <>
+              <Laptop size={17} className="os-banner-icon" aria-hidden="true" />
+              <span>
+                Detected operating system: <strong>{detected.label}</strong>
+                {recommendedOS === 'macos' && detected.architecture !== 'unknown'
+                  ? ` (${detected.architecture.toUpperCase()})`
+                  : ''}
+                . Recommended desktop target highlighted below (Pre-release).
+              </span>
+            </>
+          ) : (
+            <>
+              <Laptop size={17} className="os-banner-icon" aria-hidden="true" />
+              <span>
+                Select your desktop platform below to inspect target build details (Pre-release).
+              </span>
+            </>
+          )}
+        </div>
+
         <div className="download-cards download-cards-3">
           {/* macOS Card */}
-          <motion.div
-            className="download-card glass-panel"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          <div
+            className={`download-card glass-panel ${
+              selectedPlatform === 'macos' ? 'is-highlighted' : ''
+            } ${recommendedOS === 'macos' ? 'is-recommended-first' : ''}`.trim()}
+            data-platform="macos"
           >
             <div className="download-card-top">
               <div className="platform-icon-wrap">
                 <AppleIcon />
               </div>
-              <span className="availability-pill">
-                <Clock size={13} aria-hidden="true" />
-                Coming Soon
-              </span>
+              <div className="download-badges">
+                {recommendedOS === 'macos' && (
+                  <span className="recommended-pill">
+                    <Sparkles size={12} aria-hidden="true" />
+                    Recommended for this device
+                  </span>
+                )}
+                <span className="availability-pill">
+                  <Clock size={12} aria-hidden="true" />
+                  Coming Soon
+                </span>
+              </div>
             </div>
 
-            <h3 className="display-sub">macOS</h3>
+            <div className="download-card-heading-row">
+              <h3 className="display-sub">macOS</h3>
+              <button
+                type="button"
+                className={`platform-select-chip ${selectedPlatform === 'macos' ? 'is-selected' : ''}`}
+                aria-pressed={selectedPlatform === 'macos'}
+                onClick={() => handleSelectPlatform('macos')}
+              >
+                {selectedPlatform === 'macos' ? 'Selected' : 'Select'}
+              </button>
+            </div>
+
             <p className="download-card-desc">
               Apple Silicon (ARM64) &amp; Intel (x64) targets with Hardened Runtime build
               configuration.
             </p>
 
+            {/* Architecture selector */}
+            <div className="arch-selector" role="radiogroup" aria-label="macOS architecture">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={macArch === 'arm64'}
+                className={`arch-btn ${macArch === 'arm64' ? 'is-active' : ''}`}
+                onClick={() => handleSelectMacArch('arm64')}
+              >
+                <span>Apple Silicon (ARM64)</span>
+                {recommendedOS === 'macos' && detected.architecture === 'arm64' && (
+                  <span className="arch-detected-tag">Detected</span>
+                )}
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={macArch === 'x64'}
+                className={`arch-btn ${macArch === 'x64' ? 'is-active' : ''}`}
+                onClick={() => handleSelectMacArch('x64')}
+              >
+                <span>Intel (x64)</span>
+                {recommendedOS === 'macos' && detected.architecture === 'x64' && (
+                  <span className="arch-detected-tag">Detected</span>
+                )}
+              </button>
+            </div>
+
             <dl className="download-meta">
               <div>
                 <dt>Installer Target</dt>
-                <dd>DMG</dd>
+                <dd>DMG ({macArch.toUpperCase()})</dd>
               </div>
               <div>
                 <dt>Status</dt>
@@ -97,7 +223,7 @@ export const DownloadSection: React.FC = () => {
               {previewed.macos ? (
                 <>
                   <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>macOS Preview Selected (Local Demo)</span>
+                  <span>macOS ({macArch.toUpperCase()}) Selected (Local Demo)</span>
                 </>
               ) : (
                 <>
@@ -106,27 +232,47 @@ export const DownloadSection: React.FC = () => {
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
 
           {/* Windows Card */}
-          <motion.div
-            className="download-card glass-panel"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          <div
+            className={`download-card glass-panel ${
+              selectedPlatform === 'windows' ? 'is-highlighted' : ''
+            } ${recommendedOS === 'windows' ? 'is-recommended-first' : ''}`.trim()}
+            data-platform="windows"
           >
             <div className="download-card-top">
               <div className="platform-icon-wrap">
                 <WindowsIcon />
               </div>
-              <span className="availability-pill">
-                <Clock size={13} aria-hidden="true" />
-                Coming Soon
-              </span>
+              <div className="download-badges">
+                {recommendedOS === 'windows' && (
+                  <span className="recommended-pill">
+                    <Sparkles size={12} aria-hidden="true" />
+                    Recommended for this device
+                  </span>
+                )}
+                <span className="availability-pill">
+                  <Clock size={12} aria-hidden="true" />
+                  Coming Soon
+                </span>
+              </div>
             </div>
 
-            <h3 className="display-sub">Windows</h3>
+            <div className="download-card-heading-row">
+              <h3 className="display-sub">Windows</h3>
+              <button
+                type="button"
+                className={`platform-select-chip ${
+                  selectedPlatform === 'windows' ? 'is-selected' : ''
+                }`}
+                aria-pressed={selectedPlatform === 'windows'}
+                onClick={() => handleSelectPlatform('windows')}
+              >
+                {selectedPlatform === 'windows' ? 'Selected' : 'Select'}
+              </button>
+            </div>
+
             <p className="download-card-desc">
               Windows desktop build target configured for native Chromium rendering and glass UI.
             </p>
@@ -151,7 +297,7 @@ export const DownloadSection: React.FC = () => {
               {previewed.windows ? (
                 <>
                   <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>Windows Preview Selected (Local Demo)</span>
+                  <span>Windows Selected (Local Demo)</span>
                 </>
               ) : (
                 <>
@@ -160,27 +306,45 @@ export const DownloadSection: React.FC = () => {
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
 
           {/* Linux Card */}
-          <motion.div
-            className="download-card glass-panel"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          <div
+            className={`download-card glass-panel ${
+              selectedPlatform === 'linux' ? 'is-highlighted' : ''
+            } ${recommendedOS === 'linux' ? 'is-recommended-first' : ''}`.trim()}
+            data-platform="linux"
           >
             <div className="download-card-top">
               <div className="platform-icon-wrap">
                 <Terminal size={21} aria-hidden="true" />
               </div>
-              <span className="availability-pill">
-                <Clock size={13} aria-hidden="true" />
-                Coming Soon
-              </span>
+              <div className="download-badges">
+                {recommendedOS === 'linux' && (
+                  <span className="recommended-pill">
+                    <Sparkles size={12} aria-hidden="true" />
+                    Recommended for this device
+                  </span>
+                )}
+                <span className="availability-pill">
+                  <Clock size={12} aria-hidden="true" />
+                  Coming Soon
+                </span>
+              </div>
             </div>
 
-            <h3 className="display-sub">Linux</h3>
+            <div className="download-card-heading-row">
+              <h3 className="display-sub">Linux</h3>
+              <button
+                type="button"
+                className={`platform-select-chip ${selectedPlatform === 'linux' ? 'is-selected' : ''}`}
+                aria-pressed={selectedPlatform === 'linux'}
+                onClick={() => handleSelectPlatform('linux')}
+              >
+                {selectedPlatform === 'linux' ? 'Selected' : 'Select'}
+              </button>
+            </div>
+
             <p className="download-card-desc">
               Linux desktop target packaged as a portable AppImage distribution.
             </p>
@@ -205,7 +369,7 @@ export const DownloadSection: React.FC = () => {
               {previewed.linux ? (
                 <>
                   <CheckCircle2 size={16} aria-hidden="true" />
-                  <span>Linux Preview Selected (Local Demo)</span>
+                  <span>Linux Selected (Local Demo)</span>
                 </>
               ) : (
                 <>
@@ -214,14 +378,14 @@ export const DownloadSection: React.FC = () => {
                 </>
               )}
             </button>
-          </motion.div>
+          </div>
         </div>
 
         <p className="download-honest-note">
           Public installers for macOS, Windows, and Linux are not yet hosted. Verified release
           versions, checksums, notarization status, and direct download URLs will be published here
-          once binaries ship. The buttons above are local preview interactions only and do not
-          register an external mailing list.
+          once binaries ship. The controls above are local preview interactions only and do not
+          transmit OS data or register an external mailing list.
         </p>
       </div>
     </section>
