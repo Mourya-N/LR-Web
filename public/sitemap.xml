@@ -6,12 +6,12 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lavray.com/#browser</loc>
+    <loc>https://lavray.com/#haya</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lavray.com/#haya</loc>
+    <loc>https://lavray.com/#search</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -21,7 +21,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lavray.com/#personalization</loc>
+    <loc>https://lavray.com/#vpn</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lavray.com/#dev</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

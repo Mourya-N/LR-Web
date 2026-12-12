@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownToLine, ArrowRight } from 'lucide-react';
+import { ArrowDownToLine, ArrowRight, Sparkles } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { LavrayBrowserWindow } from './mockups/LavrayBrowserWindow';
 
@@ -20,7 +20,6 @@ export const Hero: React.FC = () => {
 
   return (
     <section id="hero" ref={heroRef} className="hero-section">
-      {/* Subtle atmospheric lighting anchored to LAVRAY orb palette */}
       <div className="hero-atmosphere" aria-hidden="true">
         <div className="hero-glow hero-glow-violet" />
         <div className="hero-glow hero-glow-blue" />
@@ -38,32 +37,38 @@ export const Hero: React.FC = () => {
             <BrandMark size="lg" showWordmark />
           </div>
 
-          <p className="eyebrow hero-descriptor">An AI-Native, Privacy-First Browser</p>
+          <p className="eyebrow hero-descriptor">
+            LAVRAY Browser &middot; An AI-Native, Privacy-First Browser
+          </p>
 
           <h1 className="display-hero hero-headline">
             Search Beyond.
             <br />
-            <span className="hero-headline-accent">Browse Smarter.</span>
+            <span className="hero-headline-accent">The browser that thinks with you.</span>
           </h1>
 
           <p className="lead-copy hero-subcopy">
-            A new way to search, explore, and experience the web — powered by intelligent browsing
-            and designed around you.
+            An AI-native browser that brings intelligent search, autonomous browsing, privacy
+            controls, powerful productivity tools, and a developer workbench into one experience.
           </p>
 
           <div className="hero-cta-group">
-            <a href="#download" className="btn-primary">
-              <ArrowDownToLine size={17} aria-hidden="true" />
+            <a href="#browser" className="btn-primary">
+              <span>Explore LAVRAY</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#download" className="btn-glass">
+              <ArrowDownToLine size={16} aria-hidden="true" />
               <span>Download LAVRAY</span>
             </a>
-            <a href="#browser" className="btn-glass">
-              <span>Discover the Experience</span>
-              <ArrowRight size={16} aria-hidden="true" />
+            <a href="#haya" className="btn-glass btn-subtle">
+              <Sparkles size={15} aria-hidden="true" />
+              <span>Meet HAYA</span>
             </a>
           </div>
 
           <p className="hero-availability">
-            macOS &amp; Windows &middot; Early Preview Availability
+            macOS, Windows &amp; Linux Targets &middot; Pre-Release Preview
           </p>
         </motion.div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Search, Sliders, ImagePlus } from 'lucide-react';
+import { Search, Sliders, ImagePlus, ChevronDown } from 'lucide-react';
 
 const BACKDROPS = [
   {
@@ -33,9 +33,24 @@ const BACKDROPS = [
   },
 ];
 
+const WORKSPACE_UTILITIES = [
+  'Tab groups with custom colors',
+  'Pinned tabs & tab search',
+  'Command palette',
+  'Closed-tab & session restoration',
+  'Profile switching & sidebar navigation',
+  'Reader mode with custom typography',
+  'Nested bookmark folders & reading list',
+  'Browsing history & download manager',
+  'Page snapshots & find-in-page',
+  'QR code sharing & HTML5 / macOS fullscreen',
+  'Media support & offline mini-game',
+];
+
 export const PersonalizationChapter: React.FC = () => {
   const [selectedBg, setSelectedBg] = useState(BACKDROPS[0]);
   const [dimming, setDimming] = useState(25);
+  const [moreOpen, setMoreOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -48,16 +63,17 @@ export const PersonalizationChapter: React.FC = () => {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="eyebrow eyebrow-light">Personalization</p>
-          <h2 className="display-chapter headline-light">A Browser That Feels Like Yours.</h2>
+          <p className="eyebrow eyebrow-light">Productivity &amp; Personalization</p>
+          <h2 className="display-chapter headline-light">
+            A workspace that works the way you do.
+          </h2>
           <p className="lead-copy subcopy-light">
-            Customize your New Tab and Search canvas with your own photography or curated ambient
-            themes, balanced with readability controls so every element stays crisp.
+            Customize your Search and New Tab canvas, organize tabs into color-coded groups, read
+            distraction-free, and switch profiles effortlessly.
           </p>
         </motion.div>
 
         <div className="personalization-stage glass-panel-light">
-          {/* Interactive Controls Bar */}
           <div className="personalization-controls">
             <div className="backdrop-picker" role="radiogroup" aria-label="Choose New Tab theme">
               <span className="control-label">
@@ -101,11 +117,7 @@ export const PersonalizationChapter: React.FC = () => {
             </label>
           </div>
 
-          {/* Live New Tab Preview */}
-          <div
-            className="personalization-preview"
-            style={{ background: selectedBg.gradient }}
-          >
+          <div className="personalization-preview" style={{ background: selectedBg.gradient }}>
             <div
               className="personalization-scrim"
               style={{ backgroundColor: `rgba(6, 7, 11, ${dimming / 100})` }}
@@ -125,13 +137,37 @@ export const PersonalizationChapter: React.FC = () => {
 
               <div className="preview-search-pill">
                 <Search size={16} aria-hidden="true" />
-                <span>Search Beyond. Browse Smarter.</span>
+                <span>Search Beyond. The browser that thinks with you.</span>
               </div>
 
               <p className="preview-caption">
                 Active Backdrop: <strong>{selectedBg.name}</strong>
               </p>
             </div>
+          </div>
+
+          <div className="workspace-more-wrap">
+            <button
+              type="button"
+              className="workspace-more-btn"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((prev) => !prev)}
+            >
+              <span>{moreOpen ? 'Hide workspace utilities' : 'Explore more workspace utilities'}</span>
+              <ChevronDown
+                size={16}
+                className={`expand-chevron ${moreOpen ? 'is-open' : ''}`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {moreOpen && (
+              <ul className="workspace-utility-list">
+                {WORKSPACE_UTILITIES.map((util) => (
+                  <li key={util}>{util}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </div>

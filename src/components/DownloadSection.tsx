@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { CheckCircle2, Bell, Clock } from 'lucide-react';
+import { CheckCircle2, Bell, Clock, Terminal } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 const AppleIcon: React.FC = () => (
@@ -15,17 +15,18 @@ const WindowsIcon: React.FC = () => (
   </svg>
 );
 
-type Platform = 'macos' | 'windows';
+type Platform = 'macos' | 'windows' | 'linux';
 
 export const DownloadSection: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const [notified, setNotified] = useState<Record<Platform, boolean>>({
+  const [previewed, setPreviewed] = useState<Record<Platform, boolean>>({
     macos: false,
     windows: false,
+    linux: false,
   });
 
-  const handleNotify = (platform: Platform) => {
-    setNotified((prev) => ({ ...prev, [platform]: true }));
+  const handlePreviewToggle = (platform: Platform) => {
+    setPreviewed((prev) => ({ ...prev, [platform]: !prev[platform] }));
   };
 
   return (
@@ -43,14 +44,15 @@ export const DownloadSection: React.FC = () => {
           <div className="download-brand-orb">
             <BrandMark size="lg" showWordmark={false} />
           </div>
-          <p className="eyebrow eyebrow-dark">Early Preview</p>
-          <h2 className="display-chapter">Your Next Browser Starts Here.</h2>
+          <p className="eyebrow eyebrow-dark">Pre-Release Availability</p>
+          <h2 className="display-chapter">Meet your next browser.</h2>
           <p className="lead-copy subcopy-dark">
-            Search beyond the ordinary. Experience browsing differently.
+            Explore LAVRAY, an AI-native browser designed to bring search, intelligence,
+            privacy-conscious controls, and powerful productivity tools together.
           </p>
         </motion.div>
 
-        <div className="download-cards">
+        <div className="download-cards download-cards-3">
           {/* macOS Card */}
           <motion.div
             className="download-card glass-panel"
@@ -69,37 +71,38 @@ export const DownloadSection: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="display-sub">LAVRAY for macOS</h3>
+            <h3 className="display-sub">macOS</h3>
             <p className="download-card-desc">
-              Designed for Apple Silicon &amp; Intel Macs with native liquid-glass rendering.
+              Apple Silicon (ARM64) &amp; Intel (x64) targets with Hardened Runtime build
+              configuration.
             </p>
 
             <dl className="download-meta">
               <div>
-                <dt>Status</dt>
-                <dd>Pre-release</dd>
+                <dt>Installer Target</dt>
+                <dd>DMG</dd>
               </div>
               <div>
-                <dt>Architecture</dt>
-                <dd>Universal (planned)</dd>
+                <dt>Status</dt>
+                <dd>Pre-release</dd>
               </div>
             </dl>
 
             <button
               type="button"
-              className={`download-action-btn ${notified.macos ? 'is-notified' : ''}`}
-              onClick={() => handleNotify('macos')}
+              className={`download-action-btn ${previewed.macos ? 'is-notified' : ''}`}
+              onClick={() => handlePreviewToggle('macos')}
               aria-live="polite"
             >
-              {notified.macos ? (
+              {previewed.macos ? (
                 <>
-                  <CheckCircle2 size={17} aria-hidden="true" />
-                  <span>Added to macOS Preview List</span>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>macOS Preview Selected (Local Demo)</span>
                 </>
               ) : (
                 <>
-                  <Bell size={17} aria-hidden="true" />
-                  <span>Notify Me for macOS</span>
+                  <Bell size={16} aria-hidden="true" />
+                  <span>Preview Release Status &middot; macOS</span>
                 </>
               )}
             </button>
@@ -111,7 +114,7 @@ export const DownloadSection: React.FC = () => {
             initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="download-card-top">
               <div className="platform-icon-wrap">
@@ -123,37 +126,91 @@ export const DownloadSection: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="display-sub">LAVRAY for Windows</h3>
+            <h3 className="display-sub">Windows</h3>
             <p className="download-card-desc">
-              Crafted for Windows 11 &amp; 10 with hardware-accelerated translucent surfaces.
+              Windows desktop build target configured for native Chromium rendering and glass UI.
             </p>
 
             <dl className="download-meta">
               <div>
-                <dt>Status</dt>
-                <dd>Pre-release</dd>
+                <dt>Installer Target</dt>
+                <dd>NSIS</dd>
               </div>
               <div>
-                <dt>Architecture</dt>
-                <dd>x64 (planned)</dd>
+                <dt>Status</dt>
+                <dd>Pre-release</dd>
               </div>
             </dl>
 
             <button
               type="button"
-              className={`download-action-btn ${notified.windows ? 'is-notified' : ''}`}
-              onClick={() => handleNotify('windows')}
+              className={`download-action-btn ${previewed.windows ? 'is-notified' : ''}`}
+              onClick={() => handlePreviewToggle('windows')}
               aria-live="polite"
             >
-              {notified.windows ? (
+              {previewed.windows ? (
                 <>
-                  <CheckCircle2 size={17} aria-hidden="true" />
-                  <span>Added to Windows Preview List</span>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Windows Preview Selected (Local Demo)</span>
                 </>
               ) : (
                 <>
-                  <Bell size={17} aria-hidden="true" />
-                  <span>Notify Me for Windows</span>
+                  <Bell size={16} aria-hidden="true" />
+                  <span>Preview Release Status &middot; Windows</span>
+                </>
+              )}
+            </button>
+          </motion.div>
+
+          {/* Linux Card */}
+          <motion.div
+            className="download-card glass-panel"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="download-card-top">
+              <div className="platform-icon-wrap">
+                <Terminal size={21} aria-hidden="true" />
+              </div>
+              <span className="availability-pill">
+                <Clock size={13} aria-hidden="true" />
+                Coming Soon
+              </span>
+            </div>
+
+            <h3 className="display-sub">Linux</h3>
+            <p className="download-card-desc">
+              Linux desktop target packaged as a portable AppImage distribution.
+            </p>
+
+            <dl className="download-meta">
+              <div>
+                <dt>Installer Target</dt>
+                <dd>AppImage</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Pre-release</dd>
+              </div>
+            </dl>
+
+            <button
+              type="button"
+              className={`download-action-btn ${previewed.linux ? 'is-notified' : ''}`}
+              onClick={() => handlePreviewToggle('linux')}
+              aria-live="polite"
+            >
+              {previewed.linux ? (
+                <>
+                  <CheckCircle2 size={16} aria-hidden="true" />
+                  <span>Linux Preview Selected (Local Demo)</span>
+                </>
+              ) : (
+                <>
+                  <Bell size={16} aria-hidden="true" />
+                  <span>Preview Release Status &middot; Linux</span>
                 </>
               )}
             </button>
@@ -161,8 +218,10 @@ export const DownloadSection: React.FC = () => {
         </div>
 
         <p className="download-honest-note">
-          Public installers for macOS and Windows are not yet published. Verified download links
-          and release notes will appear here as soon as the first preview build ships.
+          Public installers for macOS, Windows, and Linux are not yet hosted. Verified release
+          versions, checksums, notarization status, and direct download URLs will be published here
+          once binaries ship. The buttons above are local preview interactions only and do not
+          register an external mailing list.
         </p>
       </div>
     </section>

@@ -4,11 +4,11 @@ import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#hero' },
-  { label: 'Browser', href: '#browser' },
   { label: 'HAYA AI', href: '#haya' },
-  { label: 'Features', href: '#features' },
+  { label: 'Search', href: '#search' },
   { label: 'Privacy', href: '#privacy' },
-  { label: 'Personalize', href: '#personalization' },
+  { label: 'VPN', href: '#vpn' },
+  { label: 'Dev Tools', href: '#dev' },
 ];
 
 export const Navbar: React.FC = () => {
@@ -42,7 +42,7 @@ export const Navbar: React.FC = () => {
   return (
     <header className={`nav-wrapper ${scrolled ? 'nav-scrolled' : ''}`}>
       <nav className="nav-pill glass-panel" aria-label="Primary navigation">
-        <a href="#hero" className="nav-brand" aria-label="LAVRAY Home">
+        <a href="#hero" className="nav-brand" aria-label="LAVRAY Browser Home">
           <BrandMark size="sm" showWordmark />
         </a>
 
