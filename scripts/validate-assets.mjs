@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.cwd();
-const MANIFEST_PATH = path.join(ROOT, 'public/images/product/manifest.json');
+const MANIFEST_PATH = path.join(ROOT, 'src/data/productScreenshots.json');
 
 if (!fs.existsSync(MANIFEST_PATH)) {
   console.error('Missing manifest:', MANIFEST_PATH);

@@ -1,5 +1,5 @@
 import React from 'react';
-import manifest from '../../public/images/product/manifest.json';
+import manifest from '../data/productScreenshots.json';
 
 export interface ScreenshotEntry {
   id: string;

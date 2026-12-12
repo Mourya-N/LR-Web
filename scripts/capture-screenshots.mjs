@@ -23,7 +23,7 @@ if (!appPath || !fs.existsSync(appPath)) {
 }
 
 console.log(`Ready to launch LAVRAY Electron app from: ${appPath}`);
-console.log('Target manifest: public/images/product/manifest.json');
+console.log('Target manifest: src/data/productScreenshots.json');
 console.log(
   'Implement Electron _electron.launch({ args: [appPath] }) state navigation once app test hooks are exposed.'
 );
