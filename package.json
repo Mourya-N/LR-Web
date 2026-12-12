@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "validate:assets": "node scripts/validate-assets.mjs",
     "test": "tsc --module commonjs --target es2022 --moduleResolution node --skipLibCheck --outDir /tmp/lr-test src/utils/osDetection.ts && node --test tests/osDetection.test.mjs"
   },
   "dependencies": {

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "brandAssets": [
+    {
+      "id": "brand.logo",
+      "path": "public/assets/lavray-logo.jpg",
+      "alt": "Official LAVRAY orb icon"
+    },
+    {
+      "id": "brand.wordmark",
+      "path": "public/assets/lavray-wordmark.png",
+      "alt": "Official LAVRAY gradient wordmark"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": "browser.workspace",
+      "category": "browser",
+      "targetPath": "public/images/product/browser/workspace.png",
+      "publicUrl": "/images/product/browser/workspace.png",
+      "title": "LAVRAY Main Browser Workspace",
+      "caption": "Main LAVRAY desktop window with tab strip, omnibox, and sidebar layout.",
+      "alt": "LAVRAY Browser main desktop workspace showing tabs, navigation bar, and content viewport",
+      "aspectRatio": "16 / 10",
+      "section": "hero, browser-reveal",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "search.interface",
+      "category": "search",
+      "targetPath": "public/images/product/search/search-interface.png",
+      "publicUrl": "/images/product/search/search-interface.png",
+      "title": "LAVRAY Intelligent Search",
+      "caption": "Hybrid local FTS5 and web discovery search interface with source citations.",
+      "alt": "LAVRAY Intelligent Search interface displaying query results and source citations",
+      "aspectRatio": "16 / 10",
+      "section": "search",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "haya.ask",
+      "category": "haya",
+      "targetPath": "public/images/product/haya/haya-ask.png",
+      "publicUrl": "/images/product/haya/haya-ask.png",
+      "title": "HAYA ASK Mode",
+      "caption": "HAYA side panel answering a query without modifying open browser tabs.",
+      "alt": "HAYA AI assistant panel inside LAVRAY Browser in ASK mode",
+      "aspectRatio": "16 / 10",
+      "section": "haya",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "haya.assist",
+      "category": "haya",
+      "targetPath": "public/images/product/haya/haya-assist.png",
+      "publicUrl": "/images/product/haya/haya-assist.png",
+      "title": "HAYA ASSIST Mode",
+      "caption": "Context-aware assistance grounded in the active webpage.",
+      "alt": "HAYA AI assistant panel summarizing the active webpage in ASSIST mode",
+      "aspectRatio": "16 / 10",
+      "section": "haya",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "privacy.controls",
+      "category": "privacy",
+      "targetPath": "public/images/product/privacy/privacy-controls.png",
+      "publicUrl": "/images/product/privacy/privacy-controls.png",
+      "title": "LAVRAY Privacy & Tracker Controls",
+      "caption": "Network filtering, permission gates, and private browsing controls.",
+      "alt": "LAVRAY privacy and tracker blocking settings panel",
+      "aspectRatio": "16 / 10",
+      "section": "privacy",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "personalization.tabs",
+      "category": "personalization",
+      "targetPath": "public/images/product/personalization/newtab-themes.png",
+      "publicUrl": "/images/product/personalization/newtab-themes.png",
+      "title": "LAVRAY New Tab & Workspace Customization",
+      "caption": "Custom New Tab backgrounds, tab groups, and readability settings.",
+      "alt": "LAVRAY New Tab personalization settings and custom background",
+      "aspectRatio": "16 / 10",
+      "section": "personalization",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "developer.workbench",
+      "category": "developer",
+      "targetPath": "public/images/product/developer/dev-workbench.png",
+      "publicUrl": "/images/product/developer/dev-workbench.png",
+      "title": "LAVRAY Developer Workbench",
+      "caption": "Built-in API Composer, JSON Tree Viewer, and DOM/CSS inspector.",
+      "alt": "LAVRAY Developer Workbench showing API Composer and JSON inspection",
+      "aspectRatio": "16 / 10",
+      "section": "dev",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    },
+    {
+      "id": "vpn.configuration",
+      "category": "vpn",
+      "targetPath": "public/images/product/vpn/vpn-config.png",
+      "publicUrl": "/images/product/vpn/vpn-config.png",
+      "title": "LAVRAY WireGuard VPN Configuration",
+      "caption": "Bring-your-own-configuration WireGuard client and leak shield settings.",
+      "alt": "LAVRAY built-in WireGuard VPN profile and leak shield configuration UI",
+      "aspectRatio": "16 / 10",
+      "section": "vpn",
+      "status": "pending-capture",
+      "authenticity": "not-yet-captured"
+    }
+  ]
+}

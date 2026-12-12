@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { LavrayBrowserWindow } from './mockups/LavrayBrowserWindow';
+import { ProductScreenshot } from './ProductScreenshot';
 
 const EASE_APPLE = [0.22, 1, 0.36, 1] as const;
 
@@ -80,7 +81,11 @@ export const Hero: React.FC = () => {
         >
           <div className="hero-stage-reflection" aria-hidden="true" />
           <div className="browser-liquid-bezel">
-            <LavrayBrowserWindow activeMode="search" showHaya />
+            <ProductScreenshot
+              slotId="browser.workspace"
+              priority
+              fallback={<LavrayBrowserWindow activeMode="search" showHaya />}
+            />
           </div>
           <p className="preview-disclaimer">
             Illustrative UI Preview &middot; Replaceable with official LAVRAY application capture
