@@ -4,6 +4,7 @@ import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#hero' },
+  { label: 'Browser', href: '#browser' },
   { label: 'HAYA AI', href: '#haya' },
   { label: 'Search', href: '#search' },
   { label: 'Privacy', href: '#privacy' },
@@ -13,11 +14,20 @@ const NAV_LINKS = [
 
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState('#hero');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 24);
+      const sections = NAV_LINKS.map((l) => l.href.slice(1));
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.getBoundingClientRect().top <= 160) {
+          setActiveHash(`#${sections[i]}`);
+          break;
+        }
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -41,19 +51,26 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className={`nav-wrapper ${scrolled ? 'nav-scrolled' : ''}`}>
-      <nav className="nav-pill glass-panel" aria-label="Primary navigation">
+      <nav className="nav-pill nav-liquid-glass" aria-label="Primary navigation">
         <a href="#hero" className="nav-brand" aria-label="LAVRAY Browser Home">
-          <BrandMark size="sm" showWordmark />
+          <BrandMark size="nav" showWordmark />
         </a>
 
         <ul className="nav-links" role="list">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="nav-link">
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeHash === link.href;
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`nav-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="nav-actions">

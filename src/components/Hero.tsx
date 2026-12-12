@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownToLine, ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { LavrayBrowserWindow } from './mockups/LavrayBrowserWindow';
 
@@ -15,8 +15,8 @@ export const Hero: React.FC = () => {
     offset: ['start start', 'end start'],
   });
 
-  const browserScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.96]);
-  const browserY = useTransform(scrollYProgress, [0, 0.8], [0, 28]);
+  const browserScale = useTransform(scrollYProgress, [0, 0.85], [1, 0.965]);
+  const browserY = useTransform(scrollYProgress, [0, 0.85], [0, 24]);
 
   return (
     <section id="hero" ref={heroRef} className="hero-section">
@@ -34,12 +34,10 @@ export const Hero: React.FC = () => {
           transition={{ duration: 0.75, ease: EASE_APPLE }}
         >
           <div className="hero-brand-row">
-            <BrandMark size="lg" showWordmark />
+            <BrandMark size="xl" showWordmark />
           </div>
 
-          <p className="eyebrow hero-descriptor">
-            LAVRAY Browser &middot; An AI-Native, Privacy-First Browser
-          </p>
+          <p className="eyebrow hero-descriptor">An AI-Native, Privacy-First Browser</p>
 
           <h1 className="display-hero hero-headline">
             Search Beyond.
@@ -48,8 +46,7 @@ export const Hero: React.FC = () => {
           </h1>
 
           <p className="lead-copy hero-subcopy">
-            An AI-native browser that brings intelligent search, autonomous browsing, privacy
-            controls, powerful productivity tools, and a developer workbench into one experience.
+            An AI-native, privacy-first browser designed for a smarter way to explore the web.
           </p>
 
           <div className="hero-cta-group">
@@ -57,19 +54,14 @@ export const Hero: React.FC = () => {
               <span>Explore LAVRAY</span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>
-            <a href="#download" className="btn-glass">
-              <ArrowDownToLine size={16} aria-hidden="true" />
-              <span>Download LAVRAY</span>
-            </a>
-            <a href="#haya" className="btn-glass btn-subtle">
+            <a href="#haya" className="btn-glass">
               <Sparkles size={15} aria-hidden="true" />
               <span>Meet HAYA</span>
             </a>
+            <a href="#story-search" className="btn-glass btn-subtle">
+              <span>Discover the Experience</span>
+            </a>
           </div>
-
-          <p className="hero-availability">
-            macOS, Windows &amp; Linux Targets &middot; Pre-Release Preview
-          </p>
         </motion.div>
 
         <motion.div
@@ -82,12 +74,17 @@ export const Hero: React.FC = () => {
                   y: browserY,
                 }
           }
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 32 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease: EASE_APPLE }}
+          transition={{ duration: 0.9, delay: 0.14, ease: EASE_APPLE }}
         >
           <div className="hero-stage-reflection" aria-hidden="true" />
-          <LavrayBrowserWindow activeMode="search" showHaya />
+          <div className="browser-liquid-bezel">
+            <LavrayBrowserWindow activeMode="search" showHaya />
+          </div>
+          <p className="preview-disclaimer">
+            Illustrative UI Preview &middot; Replaceable with official LAVRAY application capture
+          </p>
         </motion.div>
       </div>
     </section>

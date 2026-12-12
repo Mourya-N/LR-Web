@@ -1,21 +1,25 @@
 import React from 'react';
 
 interface BrandMarkProps {
-  size?: 'sm' | 'md' | 'lg';
+  size?: 'sm' | 'nav' | 'md' | 'lg' | 'xl';
   showWordmark?: boolean;
   className?: string;
 }
 
 const ORB_SIZES = {
   sm: 28,
-  md: 36,
-  lg: 48,
+  nav: 34,
+  md: 40,
+  lg: 54,
+  xl: 68,
 };
 
 const WORDMARK_HEIGHTS = {
   sm: 18,
-  md: 22,
-  lg: 28,
+  nav: 22,
+  md: 25,
+  lg: 34,
+  xl: 44,
 };
 
 export const BrandMark: React.FC<BrandMarkProps> = ({
@@ -28,11 +32,11 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
 
   return (
     <span
-      className={className}
+      className={`brand-mark brand-mark-${size} ${className}`.trim()}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
-        gap: size === 'sm' ? '0.6rem' : '0.75rem',
+        gap: size === 'xl' ? '1.05rem' : size === 'lg' ? '0.9rem' : '0.7rem',
       }}
     >
       <span
@@ -56,6 +60,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         <img
           src="/assets/lavray-wordmark.png"
           alt="LAVRAY"
+          className="brand-wordmark-img"
           style={{
             height: wordmarkH,
             width: 'auto',

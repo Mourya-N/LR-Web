@@ -6,21 +6,14 @@
   --lavray-orchid: #ee6cb8;
   --lavray-cream: #faf7f2;
   --lavray-gradient: linear-gradient(90deg, #9d7cff 0%, #c672dc 52%, #ee6cb8 100%);
-  --lavray-orb-glow: radial-gradient(
-    circle at 50% 50%,
-    rgba(79, 124, 255, 0.22) 0%,
-    rgba(157, 124, 255, 0.16) 42%,
-    rgba(238, 108, 184, 0.08) 70%,
-    transparent 100%
-  );
 
   /* Dark Atmospheric Surfaces */
   --bg-obsidian: #06070b;
   --bg-elevated: #0c0e16;
   --bg-surface-dark: #121521;
   --text-dark-primary: #f5f6fa;
-  --text-dark-secondary: #a5abc2;
-  --text-dark-muted: #6f7690;
+  --text-dark-secondary: #a8aec4;
+  --text-dark-muted: #737a94;
 
   /* Light Editorial Surfaces */
   --bg-light: #f6f7fb;
@@ -30,15 +23,22 @@
   --text-light-secondary: #4a5168;
   --text-light-muted: #7b8299;
 
-  /* Liquid Glass Tokens */
-  --glass-dark-bg: rgba(16, 19, 30, 0.56);
-  --glass-dark-bg-hover: rgba(22, 26, 41, 0.68);
+  /* Apple-Inspired Liquid Glass Material Hierarchy */
+  --glass-nav-bg: rgba(12, 14, 24, 0.62);
+  --glass-nav-bg-scrolled: rgba(10, 12, 20, 0.78);
+  --glass-nav-border: rgba(255, 255, 255, 0.14);
+  --glass-nav-specular: rgba(255, 255, 255, 0.24);
+
+  --glass-dark-bg: rgba(16, 19, 30, 0.6);
   --glass-dark-border: rgba(255, 255, 255, 0.12);
   --glass-dark-highlight: rgba(255, 255, 255, 0.2);
 
-  --glass-light-bg: rgba(255, 255, 255, 0.72);
+  --glass-light-bg: rgba(255, 255, 255, 0.78);
   --glass-light-border: rgba(11, 13, 20, 0.08);
-  --glass-light-highlight: rgba(255, 255, 255, 0.9);
+  --glass-light-highlight: rgba(255, 255, 255, 0.95);
+
+  --glass-control-bg: rgba(255, 255, 255, 0.07);
+  --glass-control-border: rgba(255, 255, 255, 0.16);
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
@@ -49,7 +49,7 @@
   --container-max: 1240px;
   --container-wide: 1380px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-py: clamp(5.5rem, 11vw, 9.5rem);
+  --section-py: clamp(5.5rem, 10.5vw, 9rem);
 
   /* Radii */
   --radius-sm: 12px;
@@ -60,10 +60,9 @@
 
   /* Motion */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Shadows */
-  --shadow-browser: 0 40px 120px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-browser: 0 48px 130px -24px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.1);
   --shadow-glass: 0 24px 64px -16px rgba(0, 0, 0, 0.45);
   --shadow-light-card: 0 24px 60px -20px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(11, 13, 20, 0.06);
 }
