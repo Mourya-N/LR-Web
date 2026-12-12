@@ -8,18 +8,18 @@ interface BrandMarkProps {
 
 const ORB_SIZES = {
   sm: 28,
-  nav: 34,
+  nav: 38,
   md: 40,
   lg: 54,
-  xl: 68,
+  xl: 80,
 };
 
 const WORDMARK_HEIGHTS = {
   sm: 18,
-  nav: 22,
+  nav: 28,
   md: 25,
   lg: 34,
-  xl: 44,
+  xl: 54,
 };
 
 export const BrandMark: React.FC<BrandMarkProps> = ({

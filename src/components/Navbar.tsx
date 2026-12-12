@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X, ArrowDownToLine } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 
 const NAV_LINKS = [
@@ -74,9 +74,9 @@ export const Navbar: React.FC = () => {
         </ul>
 
         <div className="nav-actions">
-          <a href="#download" className="nav-cta">
-            <ArrowDownToLine size={15} aria-hidden="true" />
-            <span>Download</span>
+          <a href="#browser" className="nav-cta">
+            <span>Explore LAVRAY</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </a>
 
           <button
@@ -114,12 +114,12 @@ export const Navbar: React.FC = () => {
             ))}
           </ul>
           <a
-            href="#download"
+            href="#browser"
             className="btn-primary mobile-drawer-cta"
             onClick={() => setMobileOpen(false)}
           >
-            <ArrowDownToLine size={16} aria-hidden="true" />
-            <span>Download LAVRAY</span>
+            <span>Explore LAVRAY</span>
+            <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
       )}
