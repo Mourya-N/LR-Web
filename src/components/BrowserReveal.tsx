@@ -1,98 +1,196 @@
-import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Compass, Layers, Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
+import { Compass, Search, Sparkles, ShieldCheck } from 'lucide-react';
 import { LavrayBrowserWindow } from './mockups/LavrayBrowserWindow';
 
-const PERSPECTIVES = [
+interface RevealStage {
+  id: 'workspace' | 'search' | 'haya' | 'boundaries';
+  step: string;
+  label: string;
+  title: string;
+  description: string;
+  mode: 'search' | 'tabs' | 'glass';
+  showHaya: boolean;
+  emphasizeSearch: boolean;
+  privacyHighlight: boolean;
+  icon: typeof Compass;
+}
+
+const STAGES: RevealStage[] = [
   {
-    id: 'search',
-    label: 'Search & New Tab',
-    icon: Compass,
+    id: 'workspace',
+    step: '01',
+    label: 'Complete Workspace',
     title: 'A quiet canvas built for immediate clarity.',
     description:
-      'Every new tab opens to an uncluttered search surface — balancing instant navigation with refined glass depth.',
-    mode: 'search' as const,
+      'Every new tab opens to an uncluttered browser workspace — pairing native speed with restrained Liquid Glass chrome.',
+    mode: 'tabs',
     showHaya: false,
+    emphasizeSearch: false,
+    privacyHighlight: false,
+    icon: Compass,
   },
   {
-    id: 'tabs',
-    label: 'Focused Tabs',
-    icon: Layers,
-    title: 'Effortless spatial organization across every task.',
+    id: 'search',
+    step: '02',
+    label: 'Search Beyond',
+    title: 'The search bar becomes your command surface.',
     description:
-      'Clean tab geometry and restrained chrome keep your attention on the work in front of you, not on interface clutter.',
-    mode: 'tabs' as const,
+      'Combine saved personal knowledge, web discovery, and grounded synthesis from one focused bar.',
+    mode: 'search',
     showHaya: false,
+    emphasizeSearch: true,
+    privacyHighlight: false,
+    icon: Search,
   },
   {
-    id: 'glass',
-    label: 'Integrated Intelligence',
-    icon: Sparkles,
-    title: 'HAYA lives inside the browser, never in your way.',
+    id: 'haya',
+    step: '03',
+    label: 'HAYA Inside',
+    title: 'Intelligence appears right inside the browser.',
     description:
-      'Summon contextual assistance alongside any page with a single click, then tuck it away just as cleanly.',
-    mode: 'search' as const,
+      'HAYA opens beside your active tab to clarify, compare, and assist without pulling you into a separate app.',
+    mode: 'glass',
     showHaya: true,
+    emphasizeSearch: false,
+    privacyHighlight: false,
+    icon: Sparkles,
+  },
+  {
+    id: 'boundaries',
+    step: '04',
+    label: 'Calm Control',
+    title: 'Returns to a clean, boundary-aware presentation.',
+    description:
+      'Built-in privacy controls, sandboxed rendering, and explicit permissions stay quietly active in the background.',
+    mode: 'search',
+    showHaya: false,
+    emphasizeSearch: false,
+    privacyHighlight: true,
+    icon: ShieldCheck,
   },
 ];
 
 export const BrowserReveal: React.FC = () => {
-  const [activeId, setActiveId] = useState<string>('search');
+  const trackRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const active = PERSPECTIVES.find((p) => p.id === activeId) ?? PERSPECTIVES[0];
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [manualLock, setManualLock] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 960px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const enableScrollDrive = isDesktop && !shouldReduceMotion;
+
+  const frameScale = useTransform(scrollYProgress, [0, 0.25, 0.85, 1], [0.93, 1, 1, 0.98]);
+  const frameRotateX = useTransform(scrollYProgress, [0, 0.28, 1], [5, 0, 0]);
+  const frameY = useTransform(scrollYProgress, [0, 0.25, 1], [18, 0, 0]);
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    if (!enableScrollDrive || manualLock) return;
+    if (latest < 0.26) setActiveIdx(0);
+    else if (latest < 0.54) setActiveIdx(1);
+    else if (latest < 0.8) setActiveIdx(2);
+    else setActiveIdx(3);
+  });
+
+  const handleManualSelect = (idx: number) => {
+    setManualLock(true);
+    setActiveIdx(idx);
+    window.setTimeout(() => setManualLock(false), 1800);
+  };
+
+  const active = STAGES[activeIdx] ?? STAGES[0];
 
   return (
     <section id="browser" className="chapter-light browser-reveal-section">
       <div className="container">
-        <motion.div
-          className="chapter-header-center"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <p className="eyebrow eyebrow-light">The Browser</p>
+        <div className="chapter-header-center">
+          <p className="eyebrow eyebrow-light">Scene 02 &middot; Product Reveal</p>
           <h2 className="display-chapter headline-light">A New Perspective on Browsing.</h2>
           <p className="lead-copy subcopy-light">
-            LAVRAY reimagines the desktop browser from the inside out — pairing calm editorial
-            typography with translucent surfaces and native intelligence.
+            Scroll to watch LAVRAY evolve from a clean desktop canvas into search, integrated HAYA
+            intelligence, and calm boundary-aware control.
           </p>
-        </motion.div>
-
-        <div className="perspective-switcher" role="tablist" aria-label="Browser perspectives">
-          {PERSPECTIVES.map((item) => {
-            const Icon = item.icon;
-            const isSelected = item.id === activeId;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className={`perspective-tab ${isSelected ? 'is-selected' : ''}`}
-                onClick={() => setActiveId(item.id)}
-              >
-                <Icon size={16} aria-hidden="true" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
         </div>
+      </div>
 
-        <div className="perspective-caption">
-          <h3 className="display-sub">{active.title}</h3>
-          <p>{active.description}</p>
+      <div
+        ref={trackRef}
+        className={`browser-reveal-track ${enableScrollDrive ? 'is-scroll-driven' : ''}`}
+      >
+        <div className="browser-reveal-sticky">
+          <div className="container">
+            <div className="perspective-switcher" role="tablist" aria-label="Browser reveal stages">
+              {STAGES.map((stage, idx) => {
+                const Icon = stage.icon;
+                const isSelected = idx === activeIdx;
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`perspective-tab ${isSelected ? 'is-selected' : ''}`}
+                    onClick={() => handleManualSelect(idx)}
+                  >
+                    <Icon size={15} aria-hidden="true" />
+                    <span>
+                      {stage.step} &middot; {stage.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="perspective-caption" aria-live="polite">
+              <h3 className="display-sub">{active.title}</h3>
+              <p>{active.description}</p>
+            </div>
+
+            <motion.div
+              className="browser-reveal-stage"
+              style={
+                enableScrollDrive
+                  ? {
+                      scale: frameScale,
+                      rotateX: frameRotateX,
+                      y: frameY,
+                      transformPerspective: 1400,
+                    }
+                  : undefined
+              }
+            >
+              <LavrayBrowserWindow
+                activeMode={active.mode}
+                showHaya={active.showHaya}
+                emphasizeSearch={active.emphasizeSearch}
+                privacyHighlight={active.privacyHighlight}
+              />
+            </motion.div>
+
+            <p className="reveal-disclaimer">
+              Illustrative UI Preview &middot; Replaceable with official LAVRAY application capture
+            </p>
+          </div>
         </div>
-
-        <motion.div
-          className="browser-reveal-stage"
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <LavrayBrowserWindow activeMode={active.mode} showHaya={active.showHaya} />
-        </motion.div>
       </div>
     </section>
   );

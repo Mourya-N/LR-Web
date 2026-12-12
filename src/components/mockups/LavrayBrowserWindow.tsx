@@ -16,6 +16,8 @@ import {
 interface LavrayBrowserWindowProps {
   activeMode?: 'search' | 'tabs' | 'glass';
   showHaya?: boolean;
+  emphasizeSearch?: boolean;
+  privacyHighlight?: boolean;
   backdropGradient?: string;
 }
 
@@ -29,6 +31,8 @@ const QUICK_TILES = [
 export const LavrayBrowserWindow: React.FC<LavrayBrowserWindowProps> = ({
   activeMode = 'search',
   showHaya = true,
+  emphasizeSearch = false,
+  privacyHighlight = false,
   backdropGradient,
 }) => {
   const [hayaOpen, setHayaOpen] = useState(showHaya);
@@ -40,7 +44,9 @@ export const LavrayBrowserWindow: React.FC<LavrayBrowserWindowProps> = ({
 
   return (
     <div
-      className="browser-frame"
+      className={`browser-frame ${emphasizeSearch ? 'is-search-focused' : ''} ${
+        privacyHighlight ? 'is-privacy-focused' : ''
+      }`.trim()}
       data-screenshot-slot="lavray-browser-ui"
       aria-label="LAVRAY Browser Interface Preview"
     >
@@ -95,8 +101,12 @@ export const LavrayBrowserWindow: React.FC<LavrayBrowserWindowProps> = ({
 
         <div className="browser-omnibox">
           <ShieldCheck size={14} className="omnibox-shield" aria-hidden="true" />
-          <span className="omnibox-url">lavray://newtab</span>
-          <span className="omnibox-badge">Private</span>
+          <span className="omnibox-url">
+            {emphasizeSearch ? 'lavray://search?q=nordic+timber' : 'lavray://newtab'}
+          </span>
+          <span className="omnibox-badge">
+            {privacyHighlight ? 'Boundaries Active' : 'Private'}
+          </span>
         </div>
       </div>
 
@@ -117,7 +127,7 @@ export const LavrayBrowserWindow: React.FC<LavrayBrowserWindowProps> = ({
             />
           </div>
 
-          <div className="canvas-search-bar">
+          <div className={`canvas-search-bar ${emphasizeSearch ? 'is-emphasized' : ''}`}>
             <Search size={17} className="canvas-search-icon" aria-hidden="true" />
             <input
               type="text"
