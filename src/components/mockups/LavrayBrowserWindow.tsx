@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Search,
   Sparkles,
@@ -33,6 +33,10 @@ export const LavrayBrowserWindow: React.FC<LavrayBrowserWindowProps> = ({
 }) => {
   const [hayaOpen, setHayaOpen] = useState(showHaya);
   const [queryText, setQueryText] = useState('Sustainable architecture in Nordic cities');
+
+  useEffect(() => {
+    setHayaOpen(showHaya);
+  }, [showHaya]);
 
   return (
     <div

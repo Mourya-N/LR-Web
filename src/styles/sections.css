@@ -108,6 +108,9 @@
   max-width: 560px;
   padding: 1.5rem;
   border-radius: var(--radius-lg);
+  background: rgba(10, 12, 20, 0.94);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -149,10 +152,14 @@
 /* ===========================
    HERO SECTION
 =========================== */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 .hero-section {
   position: relative;
   min-height: 100vh;
-  padding: clamp(7rem, 13vh, 9.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+  padding: clamp(5.5rem, 9vh, 6.75rem) 0 clamp(3.5rem, 6vw, 5.5rem);
   background: var(--bg-obsidian);
   overflow: hidden;
 }
@@ -213,17 +220,17 @@
 }
 
 .hero-brand-row {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .hero-descriptor {
   color: var(--lavray-violet);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero-headline {
   color: var(--text-dark-primary);
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.05rem;
 }
 
 .hero-headline-accent {
@@ -236,7 +243,7 @@
 .hero-subcopy {
   color: var(--text-dark-secondary);
   max-width: 620px;
-  margin-bottom: 2.1rem;
+  margin-bottom: 1.65rem;
 }
 
 .hero-cta-group {
@@ -244,7 +251,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.9rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .hero-availability {
@@ -257,7 +264,7 @@
   position: relative;
   width: 100%;
   max-width: 1080px;
-  margin-top: clamp(3rem, 6vw, 4.75rem);
+  margin-top: clamp(2rem, 4vw, 2.85rem);
 }
 
 .hero-stage-reflection {
@@ -680,6 +687,16 @@
   }
 }
 
+@media (max-width: 560px) {
+  .browser-tab:not(.browser-tab-active),
+  .browser-tab-add {
+    display: none;
+  }
+  .browser-tab-active {
+    max-width: 100%;
+  }
+}
+
 /* ===========================
    CHAPTER LAYOUT HELPERS
 =========================== */
@@ -781,6 +798,12 @@
 .browser-reveal-stage {
   max-width: 1060px;
   margin: 0 auto;
+}
+
+.browser-reveal-stage .browser-frame {
+  box-shadow:
+    0 36px 90px -24px rgba(15, 23, 42, 0.35),
+    0 0 0 1px rgba(11, 13, 20, 0.12);
 }
 
 /* ===========================
